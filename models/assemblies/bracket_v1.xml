@@ -1,0 +1,20 @@
+<mujoco model="Span Camera Bracket V1">
+  <asset>
+    <mesh name="base_plate" file="../assemblies/bracket_v1/base_plate.STL" />
+    <mesh name="bracket_v1" file="../assemblies/bracket_v1/bracket.STL" />
+    <mesh name="bracket_knob" file="../assemblies/bracket_v1/bracket_knob.STL" />
+    <mesh name="dcw2_case" file="../assemblies/bracket_v1/dabai_dcw2.STL" />
+  </asset>
+  <worldbody>
+    <body name="bracket_mount">
+      <geom type="mesh" mesh="base_plate" group="1" contype="0" conaffinity="0" density="0" rgba="0.50 0.55 0.61 1" />
+      <geom type="mesh" mesh="bracket_v1" group="1" contype="0" conaffinity="0" density="0" rgba="0.63 0.67 0.70 1" />
+      <geom type="mesh" mesh="bracket_knob" group="1" contype="0" conaffinity="0" density="0" rgba="0.63 0.67 0.70 1" />
+      <!-- 外壳位姿以底板上表面中心为原点。cam 沿用 DCW2 的 RGB 光心偏移。 -->
+      <body name="dcw2_case_link" pos="0.06535332 -0.007870 0.53786756" quat="0.24184476 -0.66446302 0.66446302 -0.24184476">
+        <geom type="mesh" mesh="dcw2_case" group="1" contype="0" conaffinity="0" density="0" rgba="0.12 0.14 0.16 1" />
+        <camera name="cam" pos="-0.00787 0 0.02118" quat="0 1 0 0" fovy="55" resolution="1280 720" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

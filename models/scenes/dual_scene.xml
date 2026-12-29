@@ -1,0 +1,43 @@
+<mujoco>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <statistic center="0.67 0 0.17" extent="1.08" />
+  <default>
+    <joint group="3" />
+    <motor group="3" />
+  </default>
+  <visual>
+    <headlight diffuse="0.65 0.65 0.65" ambient="0.36 0.36 0.36" specular="0.12 0.12 0.12" />
+    <global offwidth="1280" offheight="720" azimuth="150" elevation="-23" />
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" width="256" height="256"
+             rgb1="0.52 0.65 0.82" rgb2="0.89 0.93 0.98" />
+    <texture name="grid" type="2d" builtin="checker" width="256" height="256"
+             rgb1="0.33 0.49 0.69" rgb2="0.84 0.89 0.94" />
+    <material name="floor_mat" texture="grid" texrepeat="3 3" texuniform="true" />
+  </asset>
+  <worldbody>
+    <light pos="1.1 -0.6 1.8" dir="-0.2 0.24 -1" directional="true" />
+    <!-- 地面与底板下表面齐平。 -->
+    <geom name="floor" type="plane" pos="0 0 -0.015" size="0 0 0.05" material="floor_mat" />
+  </worldbody>
+  <actuator>
+    <motor name="act_left_joint1" joint="left/arm_joint1" ctrlrange="-30 30" forcerange="-30 30" />
+    <motor name="act_left_joint2" joint="left/arm_joint2" ctrlrange="-30 30" forcerange="-30 30" />
+    <motor name="act_left_joint3" joint="left/arm_joint3" ctrlrange="-30 30" forcerange="-30 30" />
+    <motor name="act_left_joint4" joint="left/arm_joint4" ctrlrange="-9 9" forcerange="-9 9" />
+    <motor name="act_left_joint5" joint="left/arm_joint5" ctrlrange="-9 9" forcerange="-9 9" />
+    <motor name="act_left_joint6" joint="left/arm_joint6" ctrlrange="-9 9" forcerange="-9 9" />
+    <motor name="act_left_gripper" joint="left/arm_gripper" ctrlrange="-10 10" forcerange="-10 10" />
+    <motor name="act_right_joint1" joint="right/arm_joint1" ctrlrange="-30 30" forcerange="-30 30" />
+    <motor name="act_right_joint2" joint="right/arm_joint2" ctrlrange="-30 30" forcerange="-30 30" />
+    <motor name="act_right_joint3" joint="right/arm_joint3" ctrlrange="-30 30" forcerange="-30 30" />
+    <motor name="act_right_joint4" joint="right/arm_joint4" ctrlrange="-9 9" forcerange="-9 9" />
+    <motor name="act_right_joint5" joint="right/arm_joint5" ctrlrange="-9 9" forcerange="-9 9" />
+    <motor name="act_right_joint6" joint="right/arm_joint6" ctrlrange="-9 9" forcerange="-9 9" />
+    <motor name="act_right_gripper" joint="right/arm_gripper" ctrlrange="-10 10" forcerange="-10 10" />
+  </actuator>
+  <keyframe>
+    <key name="startup" qpos="0 0.35 -0.65 0.65 0.2 0 0 -0.065 0.065  0 0.35 -0.65 0.65 0.2 0 0 -0.065 0.065" />
+  </keyframe>
+</mujoco>

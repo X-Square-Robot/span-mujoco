@@ -1,0 +1,2 @@
+<!-- An empty flange adds no bodies, joints, mass or TCP to a bare arm. -->
+<mujoco model="Empty flange"><worldbody /></mujoco>

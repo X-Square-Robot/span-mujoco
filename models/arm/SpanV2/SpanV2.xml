@@ -1,0 +1,12 @@
+<mujoco model="SpanV2">
+  <compiler angle="radian" />
+  <default>
+    <joint group="3" />
+    <default class="tool_tip"><site pos="0 0 0" /></default>
+  </default>
+  <asset>
+    <include file="meshes.xml" />
+    <model name="tool" file="empty_tool.xml" />
+  </asset>
+  <include file="links.xml" />
+</mujoco>

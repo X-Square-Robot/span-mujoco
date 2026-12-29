@@ -1,0 +1,6 @@
+<mujoco model="SpanV2 Single Arm">
+  <asset>
+    <model name="arm_module" file="../assemblies/span_v2_arm.xml" />
+  </asset>
+  <include file="single_scene.xml" />
+</mujoco>

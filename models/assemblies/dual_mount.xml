@@ -1,0 +1,14 @@
+<mujoco>
+  <worldbody>
+    <!-- 两臂安装位相对支架基座；整套装配在场景中统一平移。 -->
+    <body name="bracket_base" pos="0.5 0 0">
+      <attach model="bracket_module" body="bracket_mount" prefix="head_" />
+      <frame pos="0 0.266 0">
+        <attach model="arm_module" body="arm_base_link" prefix="left/" />
+      </frame>
+      <frame pos="0 -0.266 0">
+        <attach model="arm_module" body="arm_base_link" prefix="right/" />
+      </frame>
+    </body>
+  </worldbody>
+</mujoco>

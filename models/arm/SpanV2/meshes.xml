@@ -1,0 +1,15 @@
+<mujoco>
+  <mesh name="arm_base_link" file="mesh/arm_base_link.STL" />
+  <mesh name="arm_link1" file="mesh/arm_link1.STL" />
+  <mesh name="arm_link2" file="mesh/arm_link2.STL" />
+  <mesh name="arm_link3" file="mesh/arm_link3.STL" />
+  <mesh name="arm_link4" file="mesh/arm_link4.STL" />
+  <mesh name="arm_link5" file="mesh/arm_link5.STL" />
+  <mesh name="arm_link6" file="mesh/arm_link6.STL" />
+  <mesh name="collision_arm_base_link" file="mesh/collision/arm_base_link.STL" />
+  <mesh name="collision_arm_link1" file="mesh/collision/arm_link1.STL" />
+  <mesh name="collision_arm_link2" file="mesh/collision/arm_link2.STL" />
+  <mesh name="collision_arm_link3" file="mesh/collision/arm_link3.STL" />
+  <mesh name="collision_arm_link4" file="mesh/collision/arm_link4.STL" />
+  <mesh name="collision_arm_link5" file="mesh/collision/arm_link5.STL" />
+</mujoco>

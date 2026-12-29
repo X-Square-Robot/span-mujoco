@@ -1,0 +1,42 @@
+<mujoco model="ArtiXonGGripperV1">
+  <compiler angle="radian" meshdir=".." />
+  <asset>
+    <mesh name="collision_gripper_base_link" file="../gripper/ArtiXonGGripperV1/mesh/collision/gripper_base_link.STL" />
+    <mesh name="collision_gripper_left_link" file="../gripper/ArtiXonGGripperV1/mesh/collision/gripper_left_link.STL" />
+    <mesh name="collision_gripper_right_link" file="../gripper/ArtiXonGGripperV1/mesh/collision/gripper_right_link.STL" />
+    <mesh name="gripper_left_link" file="../gripper/ArtiXonGGripperV1/mesh/gripper_left_link.STL" />
+    <mesh name="gripper_right_link" file="../gripper/ArtiXonGGripperV1/mesh/gripper_right_link.STL" />
+  </asset>
+  <worldbody>
+    <body name="gripper_base_link">
+      <inertial pos="0.0473550 -0.0035493 0.0123835" quat="0.526557 -0.447885 -0.654745 0.305689" mass="0.701602" diaginertia="0.00237494026 0.0023159816 0.00063394624" />
+      <site name="grasp_site" pos="0.198 0 -0.01" quat="0.7071068 0 0.7071068 0" size="0.004" rgba="0 1 0 1" />
+      <geom type="mesh" mesh="collision_gripper_base_link" contype="1" conaffinity="15" density="0" group="1" rgba="0.26 0.29 0.33 1" />
+      <body name="gripper_motor_link">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="1.6667e-10 1.6667e-10 1.6667e-10" />
+        <joint name="gripper" pos="0 0 0" axis="1 0 0" range="0 1.526" actuatorfrcrange="-10 10" damping="0.5" frictionloss="0.1" armature="0.01" />
+      </body>
+      <body name="gripper_left_link" pos="0.077 0.025 -0.01">
+        <inertial pos="0.037519 -0.000687236 -0.00106052" quat="0.501735 0.514224 0.485127 0.498486" mass="0.121123" diaginertia="0.000358273 0.000355516 1.31101e-05" />
+        <joint name="gripper_left_joint" pos="0 0 0" axis="0 0 1" range="-0.065 0.698" actuatorfrcrange="-20 20" damping="1.0" frictionloss="0.2" armature="0.02" />
+        <geom type="mesh" mesh="collision_gripper_left_link" contype="1" conaffinity="15" condim="4" friction="1.8 0.03 0.001" solref="0.005 1.0" solimp="0.95 0.99 0.001 0.5 2.0" priority="1" density="0" group="3" />
+        <geom type="mesh" mesh="gripper_left_link" rgba="0.26 0.29 0.33 1" contype="0" conaffinity="0" density="0" group="1" />
+      </body>
+      <body name="gripper_right_link" pos="0.077 -0.025 -0.01">
+        <inertial pos="0.0375714 0.000774946 -0.00103428" quat="0.498903 0.48513 0.513947 0.501601" mass="0.121506" diaginertia="0.000359534 0.000356767 1.31284e-05" />
+        <joint name="gripper_right_joint" pos="0 0 0" axis="0 0 1" range="-0.698 0.065" actuatorfrcrange="-20 20" damping="1.0" frictionloss="0.2" armature="0.02" />
+        <geom type="mesh" mesh="collision_gripper_right_link" contype="1" conaffinity="15" condim="4" friction="1.8 0.03 0.001" solref="0.005 1.0" solimp="0.95 0.99 0.001 0.5 2.0" priority="1" density="0" group="3" />
+        <geom type="mesh" mesh="gripper_right_link" rgba="0.26 0.29 0.33 1" contype="0" conaffinity="0" density="0" group="1" />
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="gripper_base_link" body2="gripper_left_link" />
+    <exclude body1="gripper_base_link" body2="gripper_right_link" />
+    <exclude body1="gripper_left_link" body2="gripper_right_link" />
+  </contact>
+  <equality>
+    <joint joint1="gripper_left_joint" joint2="gripper" polycoef="-0.065 0.5" solref="0.004 1.0" solimp="0.95 0.99 0.001 0.5 2.0" />
+    <joint joint1="gripper_right_joint" joint2="gripper" polycoef="0.065 -0.5" solref="0.004 1.0" solimp="0.95 0.99 0.001 0.5 2.0" />
+  </equality>
+</mujoco>

@@ -1,0 +1,23 @@
+# 本地构建、安装和运行输出
+/build/
+/cmake-build-*/
+/install/
+/out/
+/Testing/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+MUJOCO_LOG.TXT
+*.log
+.DS_Store
+/.vscode/
+/.idea/
+
+# Python 示例及其运行输出
+__pycache__/
+*.pyc
+/.venv/
+/recordings/
+*.logging

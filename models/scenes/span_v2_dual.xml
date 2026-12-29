@@ -1,0 +1,8 @@
+<mujoco model="SpanV2 Dual Arm">
+  <asset>
+    <model name="arm_module" file="../assemblies/span_v2_arm.xml" />
+    <model name="bracket_module" file="../assemblies/bracket_v1.xml" />
+  </asset>
+  <include file="../assemblies/dual_mount.xml" />
+  <include file="dual_scene.xml" />
+</mujoco>

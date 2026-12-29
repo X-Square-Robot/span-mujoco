@@ -1,0 +1,51 @@
+<mujoco>
+  <worldbody>
+    <body name="arm_base_link">
+      <inertial pos="0.00023797 0.00013245 0.034204" mass="0.79593" fullinertia="0.00059304 0.00054559 0.00069653 -4.8702E-06 -5.4346E-06 -2.1103E-05" />
+      <geom quat="1 0 0 0" type="mesh" mesh="collision_arm_base_link" contype="0" conaffinity="0" density="0" group="3" />
+      <body name="arm_link1" pos="0 0 0.0613">
+        <inertial pos="0.007798 0.001101 0.024255" mass="0.251032" fullinertia="0.00042633 0.00026171 0.00041382 1.025e-05 -5.98e-05 1.002e-05" />
+        <joint name="arm_joint1" pos="0 0 0" axis="0 0 1" range="-2.7925 2.7925" actuatorfrcrange="-30 30" damping="1.5" frictionloss="0.3" armature="0.03" />
+        <geom type="mesh" mesh="collision_arm_link1" contype="1" conaffinity="15" density="0" group="3" />
+        <body name="arm_link2" pos="0.025 0 0.0542">
+          <inertial pos="-0.155244 -0.000146 0.002075" mass="1.460759" fullinertia="0.00138828 0.04063367 0.04068517 8.964e-05 -1.87e-05 -2.324e-05" />
+          <joint name="arm_joint2" pos="0 0 0" axis="0 1 0" range="0 3.6652" actuatorfrcrange="-30 30" damping="1.5" frictionloss="0.3" armature="0.03" />
+          <geom type="mesh" mesh="collision_arm_link2" contype="1" conaffinity="15" density="0" group="3" />
+          <body name="arm_link3" pos="-0.26 0 0">
+            <inertial pos="0.114878 0.004273 0.057679" mass="0.30805" fullinertia="0.00157168 0.0116852 0.0114003 -0.00012787 -0.00212217 -4.534e-05" />
+            <joint name="arm_joint3" pos="0 0 0" axis="0 1 0" range="-2.7925 0" actuatorfrcrange="-30 30" damping="1.5" frictionloss="0.3" armature="0.03" />
+            <geom type="mesh" mesh="collision_arm_link3" contype="1" conaffinity="15" density="0" group="3" />
+            <body name="arm_link4" pos="0.2315 0 0.075">
+              <inertial pos="0.044293 0.001413 0.029911" mass="0.278524" fullinertia="0.00070065 0.00080199 0.00050412 7.22e-06 -0.00026424 1.156e-05" />
+              <joint name="arm_joint4" pos="0 0 0" axis="0 1 0" range="-1.5708 1.5708" actuatorfrcrange="-9 9" damping="0.45" frictionloss="0.09" armature="0.009" />
+              <geom type="mesh" mesh="collision_arm_link4" contype="1" conaffinity="15" density="0" group="3" />
+              <body name="arm_link5" pos="0.0825 0 0.085">
+                <inertial pos="-0.003474 0.001487 -0.064848" mass="1.059053" fullinertia="0.00128822 0.00134395 0.00044916 1.89e-06 -0.00014212 -3.17e-06" />
+                <joint name="arm_joint5" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-9 9" damping="0.45" frictionloss="0.09" armature="0.009" />
+                <geom type="mesh" mesh="collision_arm_link5" contype="1" conaffinity="15" density="0" group="3" />
+                <body name="arm_link6" pos="0.0395 0 -0.0945">
+                  <inertial pos="-0.000963 0.0 -1.0e-06" mass="0.001336" fullinertia="2.6e-07 1.3e-07 1.3e-07 0.0 -0.0 -0.0" />
+                  <joint name="arm_joint6" pos="0 0 0" axis="1 0 0" range="-1.9199 1.9199" actuatorfrcrange="-9 9" damping="0.45" frictionloss="0.09" armature="0.009" />
+                  <site name="flange" pos="0 0 0" size="0.003" rgba="0.8 0.8 0.2 0.8" />
+                  <site name="end_effector" class="tool_tip" size="0.004" rgba="0.2 0.65 1 1" />
+                  <camera name="wrist_cam" pos="0.088 0 0.068" xyaxes="0 -1 0 0.42 0 0.907" fovy="58" />
+                  <geom type="mesh" mesh="arm_link6" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+                  <attach model="tool" prefix="arm_" />
+                </body>
+                <geom type="mesh" mesh="arm_link5" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+              </body>
+              <geom type="mesh" mesh="arm_link4" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+            </body>
+            <geom type="mesh" mesh="arm_link3" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+          </body>
+          <geom type="mesh" mesh="arm_link2" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+        </body>
+        <geom type="mesh" mesh="arm_link1" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+      </body>
+      <geom type="mesh" mesh="arm_base_link" rgba="0.80 0.82 0.85 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="arm_base_link" body2="arm_link1" />
+  </contact>
+</mujoco>

@@ -1,0 +1,12 @@
+<mujoco model="SpanV2 + ArtiXonGGripperV1">
+  <compiler angle="radian" />
+  <default>
+    <joint group="3" />
+  </default>
+  <asset>
+    <include file="../arm/SpanV2/meshes.xml" />
+    <model name="tool" file="../gripper/ArtiXonGGripperV1/ArtiXonGGripperV1.xml" />
+  </asset>
+  <include file="../arm/SpanV2/links.xml" />
+  <include file="../gripper/ArtiXonGGripperV1/mount.xml" />
+</mujoco>

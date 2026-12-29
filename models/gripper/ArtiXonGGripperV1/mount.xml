@@ -1,0 +1,8 @@
+<mujoco>
+  <default>
+    <default class="tool_tip"><site pos="0.217 0 -0.01" /></default>
+  </default>
+  <contact>
+    <exclude body1="arm_link5" body2="arm_gripper_base_link" />
+  </contact>
+</mujoco>
